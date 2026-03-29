@@ -6,44 +6,43 @@ import { useRef } from "react";
 const images = [
   {
     src: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80",
-    alt: "Café Innenraum",
+    alt: "Bar & Ambiente",
     span: "col-span-2 row-span-2",
   },
   {
-    src: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80",
-    alt: "Cappuccino",
+    src: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&q=80",
+    alt: "Tresen",
     span: "",
   },
   {
-    src: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80",
-    alt: "Dessert",
+    src: "https://images.unsplash.com/photo-1525610553991-2bede1a236e2?w=600&q=80",
+    alt: "Gemütliche Ecke",
     span: "",
   },
   {
-    src: "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80",
+    src: "https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=600&q=80",
     alt: "Terrasse",
     span: "col-span-2",
   },
   {
-    src: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80",
-    alt: "Frischer Salat",
+    src: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80",
+    alt: "Café bei Tag",
     span: "",
   },
   {
-    src: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80",
+    src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80",
     alt: "Abendstimmung",
     span: "",
   },
 ];
 
-export default function Gallery() {
+export default function Atmosphaere() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="galerie" ref={ref} className="py-24 sm:py-32 bg-cream">
+    <section id="atmosphaere" ref={ref} className="py-24 sm:py-32 bg-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -54,19 +53,18 @@ export default function Gallery() {
             Impressionen
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-espresso font-light">
-            Ein Blick ins <span className="italic text-warm-brown">Ennui</span>
+            Die <span className="italic text-warm-brown">Atmosphäre</span>
           </h2>
         </motion.div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[200px] md:auto-rows-[220px]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[180px] md:auto-rows-[220px]">
           {images.map((img, i) => (
             <motion.div
               key={img.alt}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className={`relative rounded-xl overflow-hidden group cursor-pointer ${img.span}`}
+              className={`relative rounded-xl overflow-hidden group ${img.span}`}
             >
               <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"

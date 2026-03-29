@@ -2,13 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X } from "lucide-react";
+
+const WHATSAPP_URL =
+  "https://wa.me/4917612345678?text=Hallo%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Tisch%20reservieren.%0AName%3A%20%0ADatum%3A%20%0AUhrzeit%3A%20%0APersonenanzahl%3A%20";
 
 const navLinks = [
   { label: "Über uns", href: "#ueber-uns" },
-  { label: "Speisekarte", href: "#speisekarte" },
-  { label: "Galerie", href: "#galerie" },
-  { label: "Bewertungen", href: "#bewertungen" },
+  { label: "Unsere Welt", href: "#unsere-welt" },
+  { label: "Atmosphäre", href: "#atmosphaere" },
   { label: "Kontakt", href: "#kontakt" },
 ];
 
@@ -36,7 +38,6 @@ export default function Navigation() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
-            {/* Logo */}
             <a href="#" className="flex items-center gap-2">
               <span
                 className={`font-serif text-2xl sm:text-3xl font-semibold tracking-wide transition-colors duration-500 ${
@@ -47,7 +48,6 @@ export default function Navigation() {
               </span>
             </a>
 
-            {/* Desktop Links */}
             <div className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
                 <a
@@ -61,28 +61,31 @@ export default function Navigation() {
                 </a>
               ))}
               <a
-                href="tel:+497141123456"
-                className="flex items-center gap-2 bg-terracotta text-cream px-5 py-2.5 rounded-full text-sm font-medium tracking-wide hover:bg-warm-brown transition-colors duration-300"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-terracotta text-cream px-5 py-2.5 rounded-full text-sm font-medium tracking-wide hover:bg-warm-brown transition-colors duration-300"
               >
-                <Phone className="w-4 h-4" />
                 Reservieren
               </a>
             </div>
 
-            {/* Mobile Toggle */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className={`lg:hidden p-2 transition-colors ${
                 scrolled ? "text-espresso" : "text-cream"
               }`}
             >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
             </button>
           </div>
         </div>
       </motion.nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -106,11 +109,12 @@ export default function Navigation() {
               </motion.a>
             ))}
             <a
-              href="tel:+497141123456"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-4 flex items-center gap-2 bg-terracotta text-cream px-8 py-3 rounded-full text-lg font-medium hover:bg-warm-brown transition-colors"
+              className="mt-4 bg-terracotta text-cream px-8 py-3 rounded-full text-lg font-medium hover:bg-warm-brown transition-colors"
             >
-              <Phone className="w-5 h-5" />
               Reservieren
             </a>
           </motion.div>

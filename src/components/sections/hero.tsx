@@ -1,12 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, BookOpen } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+
+const WHATSAPP_URL =
+  "https://wa.me/4917612345678?text=Hallo%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Tisch%20reservieren.%0AName%3A%20%0ADatum%3A%20%0AUhrzeit%3A%20%0APersonenanzahl%3A%20";
 
 export default function Hero() {
   return (
     <section className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
-      {/* Background placeholder with warm overlay */}
+      {/* Background */}
       <div className="absolute inset-0">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -18,12 +21,9 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-espresso/60 via-espresso/40 to-espresso/70" />
       </div>
 
-      {/* Decorative grain */}
       <div className="absolute inset-0 grain-overlay" />
 
-      {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        {/* Small tagline above */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -33,7 +33,6 @@ export default function Hero() {
           Seestraße 3 &middot; Ludwigsburg
         </motion.p>
 
-        {/* Main title */}
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -43,7 +42,6 @@ export default function Hero() {
           Café Ennui
         </motion.h1>
 
-        {/* Decorative line */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
@@ -51,7 +49,6 @@ export default function Hero() {
           className="w-24 h-[1px] bg-terracotta mx-auto mb-6"
         />
 
-        {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -61,7 +58,6 @@ export default function Hero() {
           Genuss mit Stil — Mitten in Ludwigsburg
         </motion.p>
 
-        {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -69,22 +65,22 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
-            href="#kontakt"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group bg-terracotta text-cream px-8 py-4 rounded-full text-base font-medium tracking-wide hover:bg-terracotta-light transition-all duration-300 hover:shadow-lg hover:shadow-terracotta/30"
           >
-            Tisch reservieren
+            Tisch reservieren via WhatsApp
           </a>
           <a
-            href="#speisekarte"
+            href="#ueber-uns"
             className="group flex items-center gap-2 border border-cream/40 text-cream px-8 py-4 rounded-full text-base font-medium tracking-wide hover:bg-cream/10 transition-all duration-300"
           >
-            <BookOpen className="w-4 h-4" />
-            Speisekarte ansehen
+            Mehr erfahren
           </a>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

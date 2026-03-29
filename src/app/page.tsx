@@ -1,11 +1,10 @@
 import Navigation from "@/components/navigation";
 import Hero from "@/components/sections/hero";
+import SectionDivider from "@/components/section-divider";
 import About from "@/components/sections/about";
-import MenuHighlights from "@/components/sections/menu-highlights";
-import Gallery from "@/components/sections/gallery";
-import Reviews from "@/components/sections/reviews";
+import UnsereWelt from "@/components/sections/unsere-welt";
+import Atmosphaere from "@/components/sections/atmosphaere";
 import Contact from "@/components/sections/contact";
-import Location from "@/components/sections/location";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -14,11 +13,12 @@ export default function Home() {
       <Navigation />
       <Hero />
       <About />
-      <MenuHighlights />
-      <Gallery />
-      <Reviews />
+      <SectionDivider quote="Wo die Zeit sich eine Pause gönnt" />
+      <UnsereWelt />
+      <SectionDivider variant="wave" />
+      <Atmosphaere />
+      <SectionDivider quote="Gehoben, aber nie steif" />
       <Contact />
-      <Location />
       <Footer />
     </main>
   );
